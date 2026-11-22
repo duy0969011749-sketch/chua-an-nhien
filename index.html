@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem("chua_ps2")!=="0")document.documentElement.classList.add("ps2")}catch(e){document.documentElement.classList.add("ps2")}</script>
+<script>try{var m=localStorage.getItem("chua_style");if(m===null)m=localStorage.getItem("chua_ps2")==="0"?"":"ps2";if(m==="ps2"||m==="ink")document.documentElement.classList.add(m)}catch(e){document.documentElement.classList.add("ps2")}</script>
 <style>
   :root{
     --red:#b3261e; --red-deep:#7a1612; --gold:#f2c45a; --gold-deep:#c9962f;
@@ -766,6 +766,71 @@
     animation:psxRise 5.5s ease-in-out var(--d) infinite alternate}
   @keyframes psxRise{from{transform:scaleY(.5);opacity:.4}to{transform:scaleY(1);opacity:.9}}
   @media (prefers-reduced-motion:reduce){#psxBoot i{animation:none}}
+
+  /* ================= Phong cách Chibi Thủy Mặc =================
+     Giấy ngà, mực đen, xanh tùng; nhân vật viền mực dày tô phẳng; nền tranh thủy mặc; bảng và nút kiểu cuộn giấy. */
+  #ink{display:none}
+  html.ink{--red:#b23a2e;--red-deep:#7e2a24;--gold:#f2d58a;--gold-deep:#b88f3e;--paper:#fbf3e5;--paper-2:#ebdfc6;--ink:#1e1a18;--muted:#4b5c51;
+    --panel:rgba(251,243,229,.94);--panel-line:#1e1a18;--wood:linear-gradient(180deg,#fbf3e5,#efe3cb)}
+  html.ink,html.ink body{background:radial-gradient(ellipse 80% 70% at 50% 40%,#e7d9b8,#cdb98e 80%);font-family:"Be Vietnam Pro","Nunito","Noto Sans","Segoe UI",system-ui,sans-serif}
+  html.ink #stage svg *{stroke-linejoin:round;stroke-linecap:round}
+  html.ink #ink{display:block;position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden;
+    background:radial-gradient(ellipse 100% 96% at 50% 48%,rgba(251,243,229,0) 52%,rgba(75,92,81,.22) 86%,rgba(30,26,24,.34) 100%),
+      linear-gradient(180deg,rgba(251,243,229,.18) 0,rgba(251,243,229,0) 30%,rgba(143,160,150,.14) 100%)}
+  html.ink #ink::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;background:var(--grain)}
+  html.ink #ink svg{position:absolute;width:300px;height:auto;opacity:.55;animation:inkDrift 90s linear infinite}
+  html.ink #ink svg:nth-child(1){top:5%;left:-320px}
+  html.ink #ink svg:nth-child(2){top:46%;left:-320px;width:220px;animation-duration:130s;animation-delay:-60s;opacity:.4}
+  html.ink #ink svg:nth-child(3){top:76%;left:-320px;width:260px;animation-duration:110s;animation-delay:-25s;opacity:.35}
+  @keyframes inkDrift{to{transform:translateX(calc(100vw + 700px))}}
+  @media (prefers-reduced-motion:reduce){html.ink #ink svg{animation:none;left:10%}}
+  html.ink #lightFx{opacity:.35}
+  html.ink .pill{background:var(--paper);color:var(--ink);border:2.5px solid #1e1a18;border-radius:16px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 3px 0 rgba(30,26,24,.3)}
+  html.ink .info h1{color:#1e1a18;letter-spacing:.02em}
+  html.ink .info .stats b{color:#b23a2e}
+  html.ink .tbtn{background:var(--paper);color:#1e1a18;border:2.5px solid #1e1a18;border-radius:14px;font-weight:700;box-shadow:0 3px 0 rgba(30,26,24,.3)}
+  html.ink .tbtn:hover{background:#d7c49d;box-shadow:0 3px 0 rgba(30,26,24,.4)}
+  html.ink .tbtn:active{background:#d7c49d;transform:translateY(2px);box-shadow:0 1px 0 rgba(30,26,24,.4)}
+  html.ink .modal{background:rgba(75,92,81,.45)}
+  html.ink .sheet{background:#fbf3e5;border:3px solid #1e1a18;border-radius:20px;box-shadow:0 6px 0 rgba(30,26,24,.28),0 18px 40px rgba(30,26,24,.3);color:#1e1a18}
+  html.ink .sheet-head{background:#ebdfc6;border-bottom:3px solid #1e1a18;border-radius:17px 17px 0 0;box-shadow:none;color:#1e1a18;text-shadow:none}
+  html.ink .sheet-head h2{letter-spacing:.03em}
+  html.ink .x{background:#fbf3e5;border:2px solid #1e1a18;border-radius:12px;color:#1e1a18}
+  html.ink .btn{background:#b23a2e;color:#fbf3e5;border:2.5px solid #1e1a18;border-radius:14px;font-weight:700;text-shadow:none;box-shadow:0 3px 0 #1e1a18}
+  html.ink .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1e1a18}
+  html.ink .btn.alt{background:#fbf3e5;color:#1e1a18}
+  html.ink .linkbtn{color:#4b5c51}
+  html.ink .ok{color:#2f6b45}
+  html.ink .toast{background:#fbf3e5;color:#1e1a18;border:2.5px solid #1e1a18;border-radius:14px;box-shadow:0 3px 0 rgba(30,26,24,.3)}
+  html.ink .coinbtn{background:#f2d58a;border:2px solid #1e1a18;color:#1e1a18;border-radius:999px}
+  html.ink .xdtable{background:#4b5c51;border:4px solid #1e1a18;border-radius:44px;box-shadow:inset 0 0 0 6px #8fa096,0 4px 0 rgba(30,26,24,.35)}
+  html.ink .xdtable::before{border-color:rgba(251,243,229,.5)}
+  html.ink .xdtable .xdrow{color:#fbf3e5}
+  html.ink .xdtable .xdrow .who{background:#fbf3e5;color:#1e1a18;border:2px solid #1e1a18}
+  html.ink .xdtable .xdrow.own .who{background:#f2d58a;color:#1e1a18}
+  html.ink .xdtable .xdrow.dealer .who{background:#1e1a18;color:#f2d58a;border-color:#1e1a18}
+  html.ink .xdtable .xdrow.empty .who{background:none;border:2px dashed rgba(251,243,229,.7);color:#fbf3e5}
+  html.ink .xdtable .xdrow .pt{color:#f2d58a;text-shadow:0 1px 0 #1e1a18,0 0 4px #1e1a18}
+  html.ink .xdtable .xdrow .bet{background:rgba(30,26,24,.55);color:#fbf3e5}
+  html.ink .xdtable .xdrow .rk{background:#f2d58a;color:#1e1a18;box-shadow:0 2px 0 #1e1a18;border:1.5px solid #1e1a18}
+  html.ink .act .disc{background:#fbf3e5;border:3px solid #1e1a18;color:#1e1a18;box-shadow:0 3px 0 rgba(30,26,24,.35)}
+  html.ink .act:active .disc{background:#d7c49d;box-shadow:0 1px 0 rgba(30,26,24,.4)}
+  html.ink .act .cost{background:#f2d58a;border:2px solid #1e1a18;color:#1e1a18}
+  html.ink .act .cost.free{background:#cfe0cd;color:#1e1a18}
+  html.ink .nm{background:#fbf3e5;border:2px solid #1e1a18;border-radius:10px;color:#1e1a18}
+  html.ink .nm .h{color:#b23a2e}
+  html.ink .nm .t{color:#b23a2e}
+  html.ink .pl.me .nm{background:#f2d58a}
+  html.ink .bub{border-color:#1e1a18;background:#fbf3e5}
+  html.ink .bub::after{border-top-color:#1e1a18}
+  html.ink .kchip{border:3px solid #1e1a18}
+  html.ink .kchip[aria-pressed=true]{box-shadow:0 0 0 2px var(--c),0 0 0 5px #1e1a18,0 5px 0 rgba(0,0,0,.3)}
+  html.ink input[type=number],html.ink input[type=email],html.ink input[type=password],html.ink input[type=text],html.ink textarea{border:2.5px solid #1e1a18;border-radius:12px;background:#fffaf0;color:#1e1a18}
+  html.ink input:focus,html.ink textarea:focus{border-color:#b23a2e;box-shadow:0 0 0 3px rgba(178,58,46,.25)}
+  /* nhân vật: phối cảnh nhẹ để xoay theo hướng đi; bóng mực dưới chân */
+  html.ink .pl{perspective:380px}
+  html.ink .pl .av{transform-style:preserve-3d}
+  html.ink .pl .av > svg:not(.av-old){filter:drop-shadow(1.4px 2px 0 rgba(30,26,24,.28))}
 </style>
 </head>
 <body>
@@ -777,6 +842,7 @@
   <radialGradient id="gSh"><stop offset="0" stop-color="#000" stop-opacity=".46"/><stop offset=".55" stop-color="#000" stop-opacity=".24"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 </defs></svg>
 <div id="psx" aria-hidden="true"></div>
+<div id="ink" aria-hidden="true"><svg viewBox="0 0 90 60" aria-hidden="true"><g fill="#fbf3e5" stroke="#8fa096" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 50 Q2 50 2 40 Q2 31 12 31 Q12 20 24 21 Q31 9 45 16 Q59 11 64 25 Q78 25 78 37 Q88 39 85 47 Q83 52 76 50 Z"/><path d="M26 38 q7 -10 15 0 q5 10 -5 13 M52 36 q7 -8 13 0 q3 8 -5 10" fill="none"/></g></svg><svg viewBox="0 0 90 60" aria-hidden="true"><g fill="#fbf3e5" stroke="#8fa096" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 50 Q2 50 2 40 Q2 31 12 31 Q12 20 24 21 Q31 9 45 16 Q59 11 64 25 Q78 25 78 37 Q88 39 85 47 Q83 52 76 50 Z"/><path d="M26 38 q7 -10 15 0 q5 10 -5 13 M52 36 q7 -8 13 0 q3 8 -5 10" fill="none"/></g></svg><svg viewBox="0 0 90 60" aria-hidden="true"><g fill="#fbf3e5" stroke="#8fa096" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 50 Q2 50 2 40 Q2 31 12 31 Q12 20 24 21 Q31 9 45 16 Q59 11 64 25 Q78 25 78 37 Q88 39 85 47 Q83 52 76 50 Z"/><path d="M26 38 q7 -10 15 0 q5 10 -5 13 M52 36 q7 -8 13 0 q3 8 -5 10" fill="none"/></g></svg></div>
 <div id="psxBoot" aria-hidden="true"><i style="--x:4%;--h:46%;--d:-0s"></i><i style="--x:12%;--h:70%;--d:-2.1s"></i><i style="--x:20%;--h:38%;--d:-3.6s"></i><i style="--x:29%;--h:58%;--d:-1s"></i><i style="--x:37%;--h:80%;--d:-4.4s"></i><i style="--x:46%;--h:44%;--d:-2.7s"></i><i style="--x:54%;--h:66%;--d:-0.6s"></i><i style="--x:63%;--h:40%;--d:-3.3s"></i><i style="--x:71%;--h:76%;--d:-1.8s"></i><i style="--x:80%;--h:52%;--d:-4.9s"></i><i style="--x:88%;--h:64%;--d:-2.4s"></i><i style="--x:95%;--h:42%;--d:-0.9s"></i></div>
 <div id="view">
   <div id="stage">
@@ -1661,6 +1727,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* ---------------- Giao diện PS2: biến mọi đường cong thành đa giác thấp poly ----------------
    Mỗi đoạn cong Q, C, cung A thành 1 đến 2 đoạn thẳng; hình tròn, elip thành đa giác 6 đến 10 cạnh; bỏ bo góc hình chữ nhật. Chỉ chạy khi bật PS2. */
 const PS2 = document.documentElement.classList.contains("ps2");
+const INK = document.documentElement.classList.contains("ink");
 function psxPath(d){
   const t = d.match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g); if (!t) return d;
   const isL = s => /[a-zA-Z]/.test(s), f = v => +v.toFixed(2);
@@ -1700,6 +1767,65 @@ function psxPoly(s){
     })
     .replace(/<\/(ellipse|circle)>/g, "</polygon>");
 }
+
+/* ---------------- Chibi Thủy Mặc: đổi bảng màu sang giấy ngà, xanh tùng, mực đen; thêm viền mực ---------------- */
+const INK_RAMP = [[0, 30, 26, 24], [.26, 75, 92, 81], [.52, 143, 160, 150], [.76, 215, 196, 157], [1, 251, 243, 229]];
+const INK_WOOD = [[0, 38, 26, 20], [.34, 90, 58, 42], [.55, 150, 112, 84], [.8, 215, 196, 157], [1, 251, 243, 229]];
+function inkRamp(R, L){ for (let i = 1; i < R.length; i++) if (L <= R[i][0]) { const a = R[i - 1], b = R[i], u = (L - a[0]) / (b[0] - a[0]); return [1, 2, 3].map(j => Math.round(a[j] + (b[j] - a[j]) * u)); } return R[R.length - 1].slice(1); }
+const inkHex = a => "#" + a.map(v => v.toString(16).padStart(2, "0")).join("");
+const inkMemo = new Map();
+function inkColor(c){
+  if (!c) return c; c = c.trim();
+  if (inkMemo.has(c)) return inkMemo.get(c);
+  let r, g, b, m, out = c;
+  if ((m = /^#([0-9a-f]{3})$/i.exec(c))) { r = parseInt(m[1][0] + m[1][0], 16); g = parseInt(m[1][1] + m[1][1], 16); b = parseInt(m[1][2] + m[1][2], 16); }
+  else if ((m = /^#([0-9a-f]{6})/i.exec(c))) { r = parseInt(m[1].slice(0, 2), 16); g = parseInt(m[1].slice(2, 4), 16); b = parseInt(m[1].slice(4, 6), 16); }
+  else if ((m = /^rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(c))) { r = +m[1]; g = +m[2]; b = +m[3]; }
+  else if (c === "white") { r = g = b = 255; } else if (c === "black") { r = g = b = 0; }
+  if (r != null) {
+    const R = r / 255, G = g / 255, B = b / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B), L = (mx + mn) / 2, d = mx - mn;
+    const S = d ? d / (1 - Math.abs(2 * L - 1)) : 0;
+    let h = 0; if (d) { h = mx === R ? ((G - B) / d) % 6 : mx === G ? (B - R) / d + 2 : (R - G) / d + 4; h = (h * 60 + 360) % 360; }
+    let a;
+    if (S > .45 && L > .34 && L < .6 && (h < 18 || h > 340)) { const e = inkRamp(INK_RAMP, L); a = [0, 1, 2].map(j => Math.round(e[j] * .5 + [178, 58, 46][j] * .5)); }  // đỏ son pha nhạt (đỏ chỉ là điểm nhấn)
+    else if (S > .5 && L > .5 && L < .74 && h > 32 && h < 58) a = L > .66 ? [246, 228, 176] : [242, 213, 138];                      // vàng kim
+    else if (S > .18 && L < .6 && h >= 8 && h <= 48) a = inkRamp(INK_WOOD, L);                                           // nâu gỗ
+    else a = inkRamp(INK_RAMP, L);                                                                                      // xanh tùng, mực, giấy
+    out = inkHex(a);
+  }
+  inkMemo.set(c, out); return out;
+}
+function inkScenes(){
+  const q = "svg [fill],svg [stroke],svg stop,svg [style*='#'],svg [style*='rgb']";
+  document.querySelectorAll(q).forEach(e => {
+    for (const k of ["fill", "stroke", "stop-color"]) { const v = e.getAttribute(k); if (v && !/^(none|url|currentColor|inherit)/.test(v)) e.setAttribute(k, inkColor(v)); }
+    const st = e.getAttribute("style");
+    if (st && /#|rgb/.test(st)) e.setAttribute("style", st.replace(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|rgba?\([^)]*\)/gi, x => inkColor(x)));
+  });
+  // viền mực cho các khối lớn chưa có viền (bỏ qua lớp cây vườn để giữ tốc độ)
+  const done = new Set(["opacity", "fill-opacity"]);
+  document.querySelectorAll("#stage svg:not(.vsub) :is(rect,path,ellipse,circle,polygon)").forEach(e => {
+    if (e.hasAttribute("stroke") || e.closest("defs,clipPath,mask,pattern,#sceneVuonTree")) return;
+    const f = e.getAttribute("fill"); if (!f || f === "none") return;
+    for (const k of done) { const o = parseFloat(e.getAttribute(k)); if (o < .8) return; }
+    let big = false;
+    const n = e.tagName;
+    if (n === "rect") big = parseFloat(e.getAttribute("width")) >= 14 && parseFloat(e.getAttribute("height")) >= 14;
+    else if (n === "path" || n === "polygon") big = (e.getAttribute("d") || e.getAttribute("points") || "").length > 70;
+    else big = Math.max(parseFloat(e.getAttribute("rx")) || 0, parseFloat(e.getAttribute("ry")) || 0, parseFloat(e.getAttribute("r")) || 0) >= 7;
+    if (big) { e.setAttribute("stroke", "#1e1a18"); e.setAttribute("stroke-width", "2.2"); }
+  });
+}
+if (INK) inkScenes();
+// nhân vật: bỏ bóng/hoa văn, tô phẳng bằng màu giữa của dải màu, viền mực dày
+const INK_GLOB = { sk: "#f2d3c2", hr: "#2b221e", hrB: "#4b3f38" };
+function inkAv(s){
+  s = s.replace(/<path [^>]*fill="url\(#(?:cy|sh|pt|ps)[^"]*\)"[^>]*\/>/g, "");
+  const gm = {};
+  s = s.replace(/<(linearGradient|radialGradient) id="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g, (m, tg, id, body) => { const st = [...body.matchAll(/stop-color="([^"]+)"/g)].map(x => x[1]); gm[id] = st[st.length >> 1] || st[0]; return ""; });
+  return s.replace(/url\(#([^)]+)\)/g, (m, id) => gm[id] || INK_GLOB[id] || m);
+}
+
 // phần hình có sẵn trong trang (các map, bảng, biểu tượng)
 function psxScenes(){
   const NS = "http://www.w3.org/2000/svg";
@@ -1713,8 +1839,9 @@ function psxScenes(){
   });
 }
 if (PS2) psxScenes();
-{ const b = document.getElementById("btnPsx"); b.textContent = "Giao diện: " + (PS2 ? "PS2" : "Gốc"); b.setAttribute("aria-pressed", PS2);
-  b.onclick = () => { try { localStorage.setItem("chua_ps2", PS2 ? "0" : "1"); } catch {} location.reload(); }; }
+{ const b = document.getElementById("btnPsx"), cur = INK ? "ink" : PS2 ? "ps2" : "", nx = { "": "ps2", ps2: "ink", ink: "" };
+  b.textContent = "Giao diện: " + (INK ? "Thủy mặc" : PS2 ? "PS2" : "Gốc"); b.setAttribute("aria-pressed", cur !== "");
+  b.onclick = () => { try { localStorage.setItem("chua_style", nx[cur]); } catch {} location.reload(); }; }
 
 const ls = {
   get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -1783,7 +1910,7 @@ function shade(hex, p){
   return "#" + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
 }
 
-const OL = `stroke="#4a2e22" stroke-opacity=".55" stroke-width="1"`;
+const OL = INK ? `stroke="#1e1a18" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"` : `stroke="#4a2e22" stroke-opacity=".55" stroke-width="1"`;
 const hid = s => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
 
 const curls = list => list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#hr)" ${OL}/>`).join("");
@@ -2080,7 +2207,7 @@ const CLOUD_SVG = `<div class="cloud"><svg viewBox="0 0 140 60" aria-hidden="tru
 
 /* Tỷ lệ dáng chibi: body kéo dài thân (neo ở bàn chân y=91), head co đầu (neo ở cằm 32,54),
    neck nâng đầu lên để lộ cổ (đơn vị hình nhân vật). Bàn tay, bàn chân bù ngược để giữ tròn. */
-const FIG = { body: 1, head: 1, neck: 2 };
+const FIG = INK ? { body: .93, head: 1.14, neck: 2 } : { body: 1, head: 1, neck: 2 };
 const bodyT = () => `translate(0 ${(91 - 91 * FIG.body).toFixed(2)}) scale(1 ${FIG.body})`;
 const headT = () => `translate(32 ${54 - FIG.neck / FIG.body}) scale(${FIG.head} ${(FIG.head / FIG.body).toFixed(4)}) translate(-32 -54)`;
 // cổ: nối cằm (đã nâng lên FIG.neck) xuống cổ áo, có bóng dưới cằm
@@ -2172,7 +2299,7 @@ function fabric(s, f){
   }
   return s;
 }
-function avatarSVG(d, view, act, opt){ const s = avatarSVG0(d, view, act, opt); return PS2 ? psxPoly(s) : s; }
+function avatarSVG(d, view, act, opt){ const s = avatarSVG0(d, view, act, opt); return PS2 ? psxPoly(s) : INK ? inkAv(s) : s; }
 function avatarSVG0(d, view, act, opt){
   if (act) view = "back";
   // vật phẩm VIP đang mặc: ao (cà sa), non (mũ Tỳ Lư), gay (gậy pháp)
@@ -2466,7 +2593,7 @@ function animAvatar(p, av, dt, moving, step, vx){
   A.sx += A.sv * dt;
   if (Math.abs(A.sx) < .01 && Math.abs(A.sv) < .01 && !target) { A.sx = 0; A.sv = 0; }
   // 3D giả (khi bật PS2): thân xoay quanh trục dọc theo hướng đi, đứng yên thì lắc nhẹ; có phối cảnh từ .pl
-  if (PS2 && calm) {
+  if ((PS2 || INK) && calm) {
     const yt = free ? vx * 26 * w + idle * 3.5 * Math.sin(A.it * TAU / 6.5 + 2) : 0;
     A.yaw = (A.yaw || 0) + (yt - (A.yaw || 0)) * Math.min(1, dt * 4 / SM);
     av.style.rotate = Math.abs(A.yaw) > .05 ? `0 1 0 ${A.yaw.toFixed(1)}deg` : "";
