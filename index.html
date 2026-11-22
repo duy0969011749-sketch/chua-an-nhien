@@ -349,11 +349,13 @@
       radial-gradient(ellipse 56% 50% at 50% 26%,rgba(255,214,128,.16),rgba(255,214,128,0) 72%),
       radial-gradient(ellipse 82% 88% at 50% 48%,rgba(12,5,34,0) 54%,rgba(12,5,34,.52) 100%)}
   /* đổi hướng: xoay người nhanh thay vì lật tức thì; đổi map: hiện dần */
-  .av > svg:not(.av-old){transition:transform .48s ease-in-out}
+  .av > svg{transform-origin:50% 92%}
+  .av .fc{transform-box:view-box;transform-origin:32px 36px}
   #stage.mapin > svg,#stage.mapin > #players,#stage.mapin > #lightFx{animation:mapIn .9s ease-out both}
   @keyframes mapIn{from{opacity:0}to{opacity:1}}
   @media (prefers-reduced-motion:reduce){.av > svg:not(.av-old){transition:none}#stage.mapin > *{animation:none}}
   .av svg.av-old{position:absolute;left:0;top:0;pointer-events:none;animation:avOut .26s ease-out forwards}
+  .av svg.av-old.turn{animation:none}
   @keyframes avOut{to{opacity:0}}
   .av .k-legs{transform-origin:32px 89px}
   .av .k-tor{transform-origin:32px 50px}
@@ -2471,9 +2473,9 @@ function avatarSVG0(d, view, act, opt){
   const muniT = c => `<g transform="translate(32 34.5) scale(1.13 1.05) translate(-32 -32)">${c}</g>`;
   if (!front) {
     // khi hành lễ, phần tóc dưới gáy đã vẽ theo thân (hairTail)
-    s += muni ? muniT(muniSVG(false)) : act ? `<g clip-path="url(#hc${k})">${hairBack(d)}</g>` : `<g class="hsw">${hairBack(d)}</g>`;
+    s += `<g class="fc">` + (muni ? muniT(muniSVG(false)) : act ? `<g clip-path="url(#hc${k})">${hairBack(d)}</g>` : `<g class="hsw">${hairBack(d)}</g>`) + `</g>`;
   } else {
-    s += `<g class="eyes"><g class="gz">`;
+    s += `<g class="fc"><g class="eyes"><g class="gz">`;
     for (const x of [24.3, 39.7]) {
       s += `<ellipse cx="${x}" cy="39" rx="3.6" ry="4.6" fill="#2b1d18"/><ellipse cx="${x}" cy="40.3" rx="2.5" ry="3" fill="#7a4a30"/><ellipse cx="${x}" cy="41.4" rx="1.6" ry="1.4" fill="#b07a52" opacity=".7"/><circle cx="${x + 1.4}" cy="37.3" r="1.5" fill="#fff"/><circle cx="${x - 1.1}" cy="41" r=".7" fill="#fff"/>`;
       if (fem) s += `<path d="M${x - 3.8} 36.6 Q${x} 33.2 ${x + 3.8} 36.6" stroke="#2b1d18" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M${x + (x < 32 ? -3.6 : 3.6)} 36.4 l${x < 32 ? -1.3 : 1.3} -1" stroke="#2b1d18" stroke-width="1" stroke-linecap="round"/>`;
@@ -2497,7 +2499,7 @@ function avatarSVG0(d, view, act, opt){
     s += `<g class="mS"><path d="M28.9 45.6 Q32 45.9 35.1 45.6 Q34.6 49.8 32 49.9 Q29.4 49.8 28.9 45.6Z" fill="#8a2f28" stroke="#6a2a20" stroke-width=".7" stroke-linejoin="round"/><path d="M30.2 48.6 Q32 47.4 33.8 48.6 Q32 49.7 30.2 48.6Z" fill="#e8746a"/></g>`;
     s += `<g class="mO"><ellipse cx="32" cy="47.4" rx="1.6" ry="1.9" fill="#8a2f28" stroke="#6a2a20" stroke-width=".7"/></g>`;
     if (acc.has("kinh")) s += `<g fill="rgba(255,255,255,.16)" stroke="#2e2420" stroke-width="1.15"><circle cx="24.3" cy="39.2" r="5.4"/><circle cx="39.7" cy="39.2" r="5.4"/></g><path d="M29.7 38.6 Q32 37.4 34.3 38.6 M18.9 38.4 L13.6 36.8 M45.1 38.4 L50.4 36.8" stroke="#2e2420" stroke-width="1" fill="none"/>`;
-    s += muni ? muniT(muniSVG(true)) : hairFront(d, acc.has("hoa"));
+    s += (muni ? muniT(muniSVG(true)) : hairFront(d, acc.has("hoa"))) + `</g>`;
   }
   if (acc.has("hoa")) s += flowerSVG(17, 23);
   if (vip.has("non")) s += crownSVG(front, k);
@@ -2603,13 +2605,42 @@ function animAvatar(p, av, dt, moving, step, vx){
   if (E.robe) E.robe.style.transform = A.sx && free ? `skewX(${(A.sx * .5).toFixed(2)}deg)` : "";
 }
 /* đổi hình (đứng sang đi, quay lưng, bắt đầu hành lễ...) thì hình cũ mờ dần trên hình mới thay vì nhảy */
-function swapAvatar(av, html){
+function swapAvatar(av, html, turn, dir){
   const old = av.firstElementChild;
   av.innerHTML = html;
-  if (old && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    old.classList.add("av-old"); av.appendChild(old);
-    setTimeout(() => old.remove(), 280);
-  }
+  if (!old || RM.matches) return;
+  old.classList.add("av-old"); av.appendChild(old);
+  if (!turn || !old.animate) { setTimeout(() => old.remove(), 280); return; }
+  turnAnim(av.firstElementChild, old, turn, dir);
+}
+/* quay người trước <-> sau: không lật phẳng như tờ giấy mà xoay qua tư thế nghiêng.
+   Mặt và tóc trượt vòng quanh đầu sang một bên (co lại như khuất sau khối đầu), thân hẹp nhẹ khi nghiêng
+   (không bao giờ dẹt), nhún lên một chút giữa vòng quay, hình mới hiện ra từ phía đối diện. */
+const TURN_MS = 380;
+function turnAnim(nw, old, turn, dir){
+  const o = { duration: TURN_MS, easing: "cubic-bezier(.45,0,.35,1)", fill: "both" }, on = { ...o, fill: "none" };
+  const sx = .86, dx = 6.5 * dir, fb = turn === "fb";
+  old.classList.add("turn");
+  // hình cũ: thân nghiêng đi (hẹp nhẹ, nhún lên), mờ dần quanh giữa vòng quay
+  old.animate([{ scale: "1 1", translate: "0 0", opacity: 1 }, { scale: `${sx + .03} 1.01`, translate: "0 -1.6px", opacity: 1, offset: .36 }, { scale: `${sx} 1.015`, translate: "0 -2.2px", opacity: 0, offset: .58 }, { scale: `${sx} 1.015`, translate: "0 -2.2px", opacity: 0 }], o);
+  // mặt và tóc mái trượt vòng quanh đầu về phía quay, co lại như đang khuất sau khối đầu
+  const fo = old.querySelector(".fc");
+  if (fo) fo.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${dx * .75}px) scaleX(.74)`, opacity: fb ? .85 : 1, offset: .5 }, { transform: `translateX(${dx}px) scaleX(.62)`, opacity: 0 }], o);
+  // hình mới: hiện ra khi đang nghiêng ở phía bên kia rồi xoay chính diện, có nhún nhẹ khi đứng lại
+  nw.animate([{ scale: `${sx} 1.015`, translate: "0 -2.2px", opacity: 0 }, { scale: `${sx} 1.015`, translate: "0 -2.2px", opacity: 0, offset: .3 }, { scale: `${sx + .03} 1.01`, translate: "0 -1.6px", opacity: 1, offset: .54 }, { scale: "1.03 .985", translate: "0 0", opacity: 1, offset: .86 }, { scale: "1 1", translate: "0 0", opacity: 1 }], on);
+  // tóc gáy (khi quay lưng) phủ kín đầu ngay từ đầu; mặt (khi quay ra) trượt vào từ phía bên kia
+  const fn = nw.querySelector(".fc");
+  if (fn) fn.animate(fb ? [{ transform: `translateX(${-dx * .6}px) scaleX(.84)` }, { transform: `translateX(${-dx * .4}px) scaleX(.9)`, offset: .5 }, { transform: "none" }]
+    : [{ transform: `translateX(${-dx}px) scaleX(.62)`, opacity: 0 }, { transform: `translateX(${-dx * .75}px) scaleX(.74)`, opacity: 1, offset: .5 }, { transform: "none", opacity: 1 }], on);
+  setTimeout(() => old.remove(), TURN_MS + 30);
+}
+/* đổi hướng trái <-> phải: lật gương ngay, mặt trượt nhẹ từ phía cũ sang và thân co giãn một nhịp */
+function sideTurn(av, dir){
+  const sv = av.firstElementChild; if (!sv || !sv.animate || RM.matches) return;
+  const o = { duration: 240, easing: "cubic-bezier(.3,.7,.4,1)" };
+  sv.animate([{ scale: ".9 1.01", translate: "0 -1.2px" }, { scale: "1 1", translate: "0 0" }], o);
+  const f = sv.querySelector(".fc");
+  if (f) f.animate([{ transform: `translateX(${4.5 * dir}px) scaleX(.75)` }, { transform: "none" }], o);
 }
 
 /* ---------------- Lớp kết nối ---------------- */
@@ -3163,7 +3194,8 @@ function tick(now){
     const vipS = vipOf(p);
     const key = snake ? "snake|" + p.d.color : v + (p.pose && !p.act ? "|" + p.pose + p.poseSeq : "") + (dl ? `|d${p.d.drink.d}${p.d.drink.top}${Math.ceil(dl / 60000)}` : "") + (vipS ? "|v" + vipS : "");
     if (key !== p.view) {
-      p.view = key; swapAvatar(av, snake ? snakeSVG(p.d) : avatarSVG(vipS ? { ...p.d, vip: vipS } : p.d, v, p.act, p.pose && !p.act ? { pose: p.pose, food: p.pose === "gap" ? foodFor(p) : p.pose === "hut" ? p.d.drink : p.pose === "hit" ? p.hitW : "" } : null));
+      const pv = (p.view || "").split("|")[0], tn = pv === "front" && v === "back" ? "fb" : pv === "back" && v === "front" ? "bf" : "";
+      p.view = key; p.flTurn = p.flip; swapAvatar(av, snake ? snakeSVG(p.d) : avatarSVG(vipS ? { ...p.d, vip: vipS } : p.d, v, p.act, p.pose && !p.act ? { pose: p.pose, food: p.pose === "gap" ? foodFor(p) : p.pose === "hut" ? p.d.drink : p.pose === "hit" ? p.hitW : "" } : null), tn, p.flip ? 1 : -1);
       av.classList.toggle("v-front", v === "front"); av.classList.toggle("acting", !!p.act);
       av.classList.toggle("posing", !!(p.pose && !p.act));
       av.classList.toggle("medit", p.pose === "thien" && !p.act);
@@ -3171,6 +3203,8 @@ function tick(now){
     }
     av.classList.toggle("sit", !!S);
     av.classList.toggle("flip", p.flip);
+    if (p.flTurn !== undefined && p.flTurn !== p.flip && !p.act && !snake) sideTurn(av, p.flip ? 1 : -1);
+    p.flTurn = p.flip;
     // biểu cảm: bị đánh > vui (vừa xong lễ) > an tĩnh (đang thiền)
     const ex = snake ? "" : now < (p.hurtUntil || 0) ? "hurt" : now < (p.happyUntil || 0) && !moving ? "happy" : p.pose === "thien" ? "calm" : "";
     if (ex !== (p.ex || "")) { av.classList.remove("ex-" + p.ex); if (ex) av.classList.add("ex-" + ex); p.ex = ex; }
