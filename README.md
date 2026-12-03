@@ -81,6 +81,26 @@ Hành động: Lạy, Thắp hương, Gõ mõ, Thỉnh chuông, Xin xăm, Xin 8 
 - Nút Hút: đưa ly lên miệng hút. Khi đang cầm ly, nút Hút xuất hiện ở mọi map.
 - Chạm vào người khác (mở hộp tặng tiền) sẽ thấy họ đang uống món gì và còn mấy phút.
 
+### Đấu trường (bắn tọa độ kiểu Gunny)
+
+- Cảnh tranh thủy mặc: 2-3 đảo đá treo trên sông, đỉnh có cỏ, nền núi mờ, mây cuộn, cành tùng, khóm trúc, mặt trời đỏ son. Mỗi trận sinh địa hình mới; đất bị phá theo hố nổ.
+- Phòng chờ: 8 chỗ. Đấu đội (Đỏ 4 - Xanh 4) hoặc Solo (mỗi người một phe). Chỗ trống có thể thêm máy. Cần ít nhất 2 người hoặc máy ở 2 phe mới bắt đầu được.
+- Ghép tự động theo số người đang ngồi: 1 người thì đấu với máy; 2-3 người thì solo; từ 4 người thì chia 2 đội đều nhau, lẻ thì thêm 1 máy. Một mình bấm "Đấu với máy" là vào trận ngay.
+- Luật:
+  - Lượt chia theo điểm chờ: ai có điểm chờ thấp nhất được bắn trước. Mỗi phát cộng điểm chờ theo loại đạn (dép 520, nón 560, gạch 640), cộng thêm theo thể lực đã dùng; tuyệt kỹ cộng thêm 120. Hết giờ hoặc bỏ lượt cộng 700.
+  - Mỗi lượt 20 giây. Gió đổi mỗi lượt (-5 đến 5).
+  - Góc 0-90 độ, lực 0-100 (giữ để căn, thả để ném, đầy 100 thì tự ném). Thanh lực có vạch đánh dấu lực lần trước.
+  - Thể lực 120 mỗi lượt: đi lại tốn thể lực, kỹ năng tốn thể lực: 3 tia (60, 3 viên tỏa góc, mỗi viên 60%), Liên hoàn (70, 2 phát liên tiếp, mỗi phát 70%), +30% sát thương (40). 3 tia và Liên hoàn không dùng chung.
+  - Máu 1000. Sát thương giảm dần theo khoảng cách tới tâm nổ; trúng thẳng người là chí mạng (x1,2). Đạn trúng cả đồng đội và chính mình.
+  - Nộ: gây sát thương được 1/4, bị trúng được 1/3. Đầy 100 thì dùng được tuyệt kỹ: Dép thần (to gấp đôi, nổ rộng), Nón xoáy (sát thương gấp đôi), Mưa gạch (tới đỉnh tách 5 viên).
+  - Mất chỗ đứng thì rơi; rơi xuống sông là thua. Còn 1 phe thì thắng, sau 6 giây về phòng chờ.
+- Đạn: Dép tổ ong (nảy 1 lần rồi nổ), Nón lá (nổ rộng, bị gió đẩy mạnh), Gạch (nặng, ít bị gió, hố nhỏ).
+- Hiệu ứng trúng đạn vẽ kiểu pixel bằng thư viện pixelfx (MIT, https://github.com/patch-gg/pixelfx): dép trúng đất bụi tung (blunt-hit), nón lá tóe tia (hit-spark), gạch rung đất (ground-slam), trúng thẳng người hiện chữ "BOP!" (cartoon-pow), tuyệt kỹ nổ sao (crit-hit), rơi xuống sông bắn nước (splash).
+- Điều khiển máy tính: Trái/Phải hoặc A/D để đi, Lên/Xuống hoặc W/S chỉnh góc (bấm 1 lần 1 độ, giữ để chạy nhanh), giữ phím Cách (Space) để căn lực, phím 1/2/3 chọn dép/nón/gạch. Điện thoại: dùng các nút trên bảng điều khiển; nên xoay ngang.
+- Đồng bộ: máy người bắn tính đường đạn và kết quả rồi ghi một lần, các máy khác phát lại đúng đường đạn đó. Máy (bot) và các bước tự động (hết giờ, người thoát) do máy của người chơi đầu tiên còn online đảm nhận.
+- Dữ liệu trận nằm ở `rooms/<ROOM>/xd/bt`, dùng được bộ quy tắc Firebase hiện có, không cần sửa quy tắc.
+- Mã nguồn phần đấu trường nằm trong `index.html`, đoạn bắt đầu bằng "Đấu trường: bắn tọa độ kiểu Gunny".
+
 ## Chat
 
 - Máy tính: bấm Enter để mở ô chat, gõ rồi Enter để gửi, Esc để đóng. Điện thoại: bấm nút Chat ở góc trên phải.
